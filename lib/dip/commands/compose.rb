@@ -20,9 +20,9 @@ module Dip
       def execute
         Dip.env["DIP_DNS"] ||= find_dns
 
-        compose_argv = Array(find_files) + Array(cli_options) + argv
+        compose_argv = ["compose"] + Array(find_files) + Array(cli_options) + argv
 
-        shell("docker-compose", compose_argv)
+        shell("docker", compose_argv)
       end
 
       private

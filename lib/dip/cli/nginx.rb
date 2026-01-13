@@ -19,7 +19,7 @@ module Dip
                           desc: 'Container network name'
       method_option :publish, aliases: '-p', type: :array, default: ["80:80"],
                               desc: 'Container port(s). For more than one port, separate them by a space'
-      method_option :image, aliases: '-i', type: :string, default: "bibendi/nginx-proxy:latest",
+      method_option :image, aliases: '-i', type: :string, default: "abakpress/nginx-proxy:latest",
                             desc: 'Docker image name'
       method_option :domain, aliases: '-d', type: :string, default: "docker",
                              desc: 'Top level domain'
