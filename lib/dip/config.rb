@@ -62,10 +62,19 @@ module Dip
       def load_yaml(file_path = path)
         return {} unless File.exist?(file_path)
 
-        YAML.safe_load(
-          ERB.new(File.read(file_path)).result,
-          [], [], true
-        )&.deep_symbolize_keys! || {}
+        if RUBY_VERSION >= "3.2"
+          YAML.safe_load(
+            ERB.new(File.read(file_path)).result,
+            permitted_classes: [],
+            permitted_symbols: [],
+            aliases: true
+          )&.deep_symbolize_keys! || {}
+        else 
+          YAML.safe_load(
+            ERB.new(File.read(file_path)).result,
+            [], [], true
+          )&.deep_symbolize_keys! || {}
+        end
       end
     end
 
